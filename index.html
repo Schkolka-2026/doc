@@ -1,151 +1,38 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#087f86">
-<title>Цифровая школа своими руками</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#087f86"><title>Цифровая школа своими руками</title>
 <style>
-:root{
- --teal:#087f86;--teal2:#12a6a0;--deep:#123f59;--navy:#173b57;
- --gold:#f2c64b;--orange:#ef8b35;--sky:#e9f7f5;--paper:#fbfcf8;
- --ink:#193548;--muted:#607782;--line:#d8e8e4;--white:#fff;
-}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#e7f7f5 0,#f8fbf8 420px,#f6f8f6 100%);
- color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:#087f86;font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:#045b62}
-.wrap{max-width:1050px;margin:auto;padding:22px}
-.hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(120deg,#087f86,#075b75 72%,#173b57);
- color:white;padding:34px 38px;box-shadow:0 16px 38px #124b5426}
-.hero:after{content:"";position:absolute;width:270px;height:270px;border:32px solid #ffffff13;border-radius:50%;right:-75px;top:-105px}
-.hero img{display:block;max-width:100%;width:100%;max-height:300px;object-fit:contain;object-position:center;
- border-radius:14px;background:#fff;margin:0 auto 24px}
-.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:#ffe08a;font-weight:800}
-h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.04;margin:8px 0 12px;max-width:700px}
-.hero p{font-size:1.08rem;max-width:690px;color:#e4f6f2;margin:0}
-.hero .tag{display:inline-block;margin-top:22px;background:#f2c64b;color:#183d50;padding:8px 14px;border-radius:999px;font-weight:800;font-size:.88rem}
-.intro{display:flex;gap:12px;align-items:flex-start;margin:22px 2px 18px;color:var(--muted)}
-.intro b{color:var(--deep)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.step{border:1px solid var(--line);border-radius:18px;background:#fff;padding:19px 20px;text-align:left;cursor:pointer;
- display:flex;gap:15px;align-items:flex-start;box-shadow:0 4px 14px #143b5010;transition:.18s}
-.step:hover,.step:focus-visible{transform:translateY(-2px);border-color:var(--teal2);box-shadow:0 9px 22px #143b501b;outline:none}
-.num{flex:0 0 42px;height:42px;border-radius:14px;background:var(--gold);color:#244557;display:grid;place-items:center;font-size:1.15rem;font-weight:900}
-.step:nth-child(2n) .num{background:#d7efea}
-.step strong{display:block;color:var(--deep);font-size:1.05rem;margin:1px 0 4px}
-.step small{color:var(--muted);font-size:.9rem;display:block}
-.step .arr{margin-left:auto;color:var(--teal);font-size:1.3rem;padding-left:4px}
-.tools-card{margin-top:16px;padding:20px 22px;border-radius:18px;background:#fff;border:1px solid var(--line);display:flex;gap:16px;align-items:center;justify-content:space-between}
-.tools-card h2{margin:0;color:var(--deep);font-size:1.05rem}
-.tools-card p{margin:3px 0 0;color:var(--muted);font-size:.92rem}
-.pillbtn{border:0;border-radius:999px;padding:11px 16px;background:var(--teal);color:white;font-weight:750;cursor:pointer;white-space:nowrap}
-.pillbtn:hover{background:#05656d}
-.detail{display:none;margin-top:18px;background:white;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 28px #123b5012}
-.detail.active{display:block;animation:show .2s ease-out}
-@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.detail-head{display:flex;gap:15px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
-.detail-head .num{width:48px;height:48px;flex-basis:48px}
-h2{color:var(--deep);line-height:1.2}
-.detail h2{font-size:1.55rem;margin:0}
-.lead{font-weight:750;color:var(--teal);margin:0 0 16px;font-size:1.05rem}
-.detail h3{font-size:1rem;color:var(--deep);margin:21px 0 8px}
-ol{padding-left:23px;margin:8px 0}
-li{padding:3px 0 3px 4px}
-.warning{margin:18px 0;padding:14px 17px;border-left:4px solid var(--orange);background:#fff7e9;border-radius:0 12px 12px 0}
-.warning b{display:block;color:#9a531c;margin-bottom:3px}
-.hint{margin:16px 0;padding:15px 17px;background:#eaf7f4;border-radius:13px;border:1px solid #cce9e2}
-.hint b{color:#075e66}
-.prompt{display:block;margin-top:8px;padding:12px 14px;background:#fff;border:1px dashed #85bdb3;border-radius:10px;color:#254d59}
-.copy{margin-top:9px;border:1px solid #0b8888;color:#087579;background:white;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
-.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.linkbox{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc}
-.linkbox b{display:block;color:var(--deep)}
-.linkbox p{margin:3px 0 7px;font-size:.9rem;color:var(--muted)}
-.note{font-size:.9rem;color:var(--muted)}
-.tablewrap{overflow-x:auto;margin:10px 0}
-table{width:100%;border-collapse:collapse;min-width:540px}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#edf7f5;color:var(--deep)}
-.callout{background:#fff8e6;border:1px solid #f5dfa1;border-radius:16px;padding:17px 19px;margin-top:18px}
-.callout b{color:#79541b}
-.footer{margin:24px 0 8px;text-align:center;color:var(--muted);font-size:.88rem}
-.footer strong{color:var(--deep)}
-.back{display:inline-flex;align-items:center;gap:7px;margin-bottom:15px;border:0;background:transparent;color:var(--teal);font-weight:750;cursor:pointer;padding:5px 0}
-@media(max-width:680px){.wrap{padding:13px}.hero{padding:22px 20px;border-radius:20px}.grid,.links{grid-template-columns:1fr}.tools-card{align-items:flex-start;flex-direction:column}.detail{padding:19px}.hero img{max-height:210px}}
-@media print{body{background:white}.hero{box-shadow:none}.step,.tools-card,.footer{break-inside:avoid}.detail{display:block;box-shadow:none;break-inside:avoid}.grid{grid-template-columns:repeat(2,1fr)}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="hero">
-  <img src="https://downloader.disk.yandex.ru/preview/62a56c18fe20d0308eb600513d335f08bdb3e33956fe9e716712053e035bc034/6b17d3fd/DQ0psffKVaZ_NSKG2uSM8f1atQLE4ORIc_DSHDDjSCvPQKrM-QG-VtRIpQ4G-z0pzBw66v48Fzt_LOTxdAyIFQ%3D%3D?content_type=image%2Fpng&disposition=inline&filename=2026-12-08_10-49-25.png&hash=&is_direct_zip_experiment=1&limit=0&owner_uid=0&size=2048x2048&tknv=v3&uid=0" alt="Логотип и визуальный образ форума «Педагогическая гавань»" onerror="this.style.display='none'">
-  <div class="eyebrow">Практическая памятка · от идеи до запуска</div>
-  <h1>Цифровая школа своими руками</h1>
-  <p>Как с помощью ИИ создать веб-приложение для решения школьных задач — шаг за шагом, без необходимости становиться программистом.</p>
-  <span class="tag">Выберите этап, чтобы узнать подробности</span>
-</header>
-
-<div class="intro"><span>✦</span><div><b>Начните с задачи, а не с технологии.</b> Пройдите шесть этапов: от идеи и создания приложения до настройки доступа, публикации и проверки.</div></div>
-
-<main>
-<div class="grid" id="stepGrid">
-<button class="step" data-step="1"><span class="num">1</span><span><strong>Определяем задачу</strong><small>Что хотим упростить или автоматизировать?</small></span><span class="arr">›</span></button>
-<button class="step" data-step="2"><span class="num">2</span><span><strong>Создаём с помощью ИИ</strong><small>Превращаем задачу в веб-приложение</small></span><span class="arr">›</span></button>
-<button class="step" data-step="3"><span class="num">3</span><span><strong>Храним данные</strong><small>Подключаем базу данных и хранилище</small></span><span class="arr">›</span></button>
-<button class="step" data-step="4"><span class="num">4</span><span><strong>Настраиваем доступ</strong><small>Определяем роли и права пользователей</small></span><span class="arr">›</span></button>
-<button class="step" data-step="5"><span class="num">5</span><span><strong>Размещаем онлайн</strong><small>Публикуем приложение и получаем ссылку</small></span><span class="arr">›</span></button>
-<button class="step" data-step="6"><span class="num">6</span><span><strong>Проверяем и запускаем</strong><small>Тестируем работу и готовим к использованию</small></span><span class="arr">›</span></button>
-</div>
-
-<section class="tools-card">
- <div><h2>Не знаете, где хранить код, файлы и данные?</h2><p>Откройте краткое объяснение: это три разные задачи и для них могут понадобиться разные сервисы.</p></div>
- <button class="pillbtn" id="storageBtn">Разобраться в инструментах</button>
-</section>
-
-<section class="detail" id="detail" aria-live="polite">
- <button class="back" id="backBtn">← Ко всем этапам</button>
- <div id="detailContent"></div>
-</section>
-</main>
-
+:root{--t:#087f86;--d:#123f59;--g:#f2c64b;--m:#607782;--l:#d8e8e4}*{box-sizing:border-box}body{margin:0;background:#f5faf8;color:#193548;font:16px/1.55 system-ui,Arial}.wrap{max-width:1050px;margin:auto;padding:22px}a{color:#087f86;font-weight:650}.hero{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:18px 28px;border-radius:22px;background:linear-gradient(120deg,#087f86,#075b75 72%,#173b57);color:white;box-shadow:0 12px 30px #124b5426;position:relative;overflow:hidden}.hero-copy{flex:1;min-width:0;z-index:1}.hero img{width:116px;height:116px;flex:0 0 116px;object-fit:contain;border-radius:50%;background:white;padding:7px;z-index:1}.eyebrow{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:#ffe08a;font-weight:800}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.04;margin:8px 0 12px}.hero p{margin:0;color:#e4f6f2}.tag{display:inline-block;margin-top:14px;background:var(--g);color:#183d50;padding:7px 13px;border-radius:99px;font-weight:800;font-size:.86rem}.intro{margin:20px 2px;color:var(--m)}.intro b{color:var(--d)}.steps{display:flex;align-items:stretch;gap:5px;overflow-x:auto;padding:4px 2px 12px}.step{flex:1 0 138px;min-width:138px;border:1px solid var(--l);border-radius:16px;background:white;padding:13px 9px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:inherit;font:inherit}.step:hover{border-color:#12a6a0;transform:translateY(-2px)}.ico{font-size:1.8rem;line-height:1.1}.step strong{color:var(--d);font-size:.94rem;line-height:1.2}.step small{color:var(--m);font-size:.77rem;line-height:1.25}.arrow{align-self:center;color:var(--g);font-size:1.3rem;font-weight:900}.tools-card,.detail{margin-top:16px;padding:20px;border:1px solid var(--l);border-radius:18px;background:white}.tools-card{display:flex;align-items:center;justify-content:space-between;gap:15px}.tools-card h2{margin:0;color:var(--d);font-size:1.05rem}.tools-card p{margin:3px 0 0;color:var(--m);font-size:.92rem}.pill,.copy{border:0;border-radius:99px;padding:10px 15px;background:var(--t);color:white;font-weight:750;cursor:pointer}.detail{display:none}.detail.show{display:block}.back{border:0;background:none;color:var(--t);font-weight:750;cursor:pointer;margin-bottom:12px}.head{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--l);padding-bottom:14px}.num{width:46px;height:46px;border-radius:14px;background:var(--g);display:grid;place-items:center;color:var(--d);font-weight:900;font-size:1.2rem}.head h2{margin:0;color:var(--d)}.lead{color:var(--t);font-weight:750}.why{margin:18px 0;padding:14px 17px;border-left:4px solid #ef8b35;background:#fff7e9;border-radius:0 12px 12px 0}.why b{display:block;color:#9a531c}.detail h3{color:var(--d);margin:20px 0 8px}li{padding:3px 0}.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.links.three{grid-template-columns:repeat(3,minmax(0,1fr))}.links.four{grid-template-columns:repeat(4,minmax(0,1fr))}.link{border:1px solid var(--l);border-radius:12px;padding:12px;min-width:0;background:#fbfdfc}.link b{display:block;color:var(--d)}.link p{margin:3px 0 7px;color:var(--m);font-size:.9rem}.hint{margin-top:17px;padding:15px;background:#eaf7f4;border:1px solid #cce9e2;border-radius:13px}.prompt{display:block;padding:11px;background:white;border:1px dashed #85bdb3;border-radius:9px;margin-top:8px}.copy{margin-top:8px;background:white;color:var(--t);border:1px solid var(--t);padding:7px 12px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--l);vertical-align:top}th{background:#edf7f5;color:var(--d)}.callout{margin-top:18px;padding:16px 18px;border:1px solid #f5dfa1;border-radius:15px;background:#fff8e6}.callout b{color:#79541b}.callout p{margin:7px 0}.note{color:var(--m);font-size:.9rem}.footer{text-align:center;color:var(--m);font-size:.88rem;margin:24px 0 8px}.footer strong{color:var(--d)}
+@media(max-width:680px){.wrap{padding:13px}.hero{padding:15px;gap:10px}.hero img{width:80px;height:80px;flex-basis:80px}.tools-card{align-items:flex-start;flex-direction:column}.links{grid-template-columns:1fr}.links.three,.links.four{grid-template-columns:repeat(3,minmax(175px,1fr));overflow-x:auto}.detail{padding:17px}}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="hero-copy"><div class="eyebrow">Практическая памятка · от идеи до запуска</div><h1>Цифровая школа своими руками</h1><p>Как с помощью ИИ создать веб-приложение для решения школьных задач — шаг за шагом, без необходимости становиться программистом.</p><span class="tag">Выберите этап, чтобы узнать подробности</span></div><img src="./logo.jpg" alt="Круглый логотип мероприятия"></header>
+<p class="intro">✦ <b>Начните с задачи, а не с технологии.</b> Пройдите шесть этапов: от идеи и создания приложения до настройки доступа, публикации и проверки.</p>
+<div class="steps" id="steps">
+<button class="step" data-n="1"><span class="ico">🎯</span><strong>Определяем задачу</strong><small>Что хотим упростить?</small></button><span class="arrow">➜</span>
+<button class="step" data-n="2"><span class="ico">🤖</span><strong>Создаём с помощью ИИ</strong><small>Превращаем идею в приложение</small></button><span class="arrow">➜</span>
+<button class="step" data-n="3"><span class="ico">🗄️</span><strong>Храним данные</strong><small>Подключаем базу</small></button><span class="arrow">➜</span>
+<button class="step" data-n="4"><span class="ico">🔐</span><strong>Настраиваем доступ</strong><small>Роли и права пользователей</small></button><span class="arrow">➜</span>
+<button class="step" data-n="5"><span class="ico">🌐</span><strong>Размещаем онлайн</strong><small>Публикуем приложение</small></button><span class="arrow">➜</span>
+<button class="step" data-n="6"><span class="ico">🚀</span><strong>Проверяем и запускаем</strong><small>Тестируем и делимся</small></button></div>
+<section class="tools-card" id="tools"><div><h2>Не знаете, где хранить код, файлы и данные?</h2><p>Это три разные задачи — для них могут понадобиться разные сервисы.</p></div><button class="pill" id="storage">Разобраться в инструментах</button></section>
+<section class="detail" id="detail"><button class="back" id="back">← Ко всем этапам</button><div id="content"></div></section>
 <div class="callout"><b>Важно о безопасности.</b> Не загружайте в экспериментальные сервисы персональные данные детей и сотрудников, документы ограниченного доступа, пароли и другую конфиденциальную информацию. До внедрения приложения согласуйте обработку и хранение данных с ответственными специалистами и проверьте настройки защиты.</div>
-<footer class="footer">Памятка разработана <strong>управленческой командой МАОУ «Школа Экодолье» Оренбургского района Оренбургской области</strong>.</footer>
-</div>
-
+<footer class="footer">Памятка разработана <strong>управленческой командой МАОУ «Школа Экодолье» Оренбургского района Оренбургской области</strong>.</footer></div>
 <script>
-const data = {
-1:{title:"Определяем задачу",lead:"Что хотим упростить или автоматизировать?",items:["Определите проблему, которую должно решить приложение.","Опишите, как процесс устроен сейчас.","Продумайте, кто и как будет пользоваться приложением.","Сформулируйте, какой результат хотите получить."],why:"Если заранее не продумать задачу и требования, при изменении цели или логики работы придётся переделывать уже созданное приложение. Чем точнее постановка задачи, тем меньше переделок в дальнейшем."},
-2:{title:"Создаём с помощью ИИ",lead:"Превращаем задачу в веб-приложение.",items:["Выберите ИИ-сервис для создания приложения.","Опишите ему задачу и требования к будущему приложению.","Уточняйте запрос, пока не получите нужный результат.","Проверьте работу созданных функций."],why:"ИИ не всегда правильно понимает задачу с первого раза. Чем конкретнее ваши инструкции, тем ближе результат к ожидаемому. Не ограничивайтесь первым вариантом — проверяйте и уточняйте его.",tools:[["Lovable","Создание веб-приложений по запросу на естественном языке","https://lovable.dev/"],["Bolt.new","Генерация и редактирование веб-приложений с помощью ИИ","https://bolt.new/"],["Replit","Создание, тестирование и размещение приложений в одной среде","https://replit.com/"]],hint:"Создай веб-приложение по моему описанию. Продумай структуру, внешний вид и необходимые функции. Объясняй, что делаешь, и задавай вопросы, если информации недостаточно."},
-3:{title:"Храним данные",lead:"Подключаем базу данных для хранения информации.",items:["Выберите сервис для хранения данных.","Создайте базу данных.","Подключите её к приложению.","Настройте сохранение, просмотр и изменение информации."],why:"Без подключённой базы данных приложение может выглядеть и работать как готовый инструмент, но введённые пользователями данные не будут надёжно сохраняться и оставаться доступными при повторном входе.",tools:[["Supabase","Облачная база PostgreSQL, авторизация пользователей и хранение файлов","https://supabase.com/"],["Firebase","Платформа Google для хранения данных, файлов и организации авторизации","https://firebase.google.com/"],["Appwrite","Платформа с базами данных, авторизацией и файловым хранилищем","https://appwrite.io/"]],hint:"Помоги подключить базу данных к моему приложению. Подскажи, какой сервис выбрать, как создать базу и связать её с приложением. Объясняй каждый шаг простым языком и проверь, что данные сохраняются и доступны после повторного входа."},
-4:{title:"Настраиваем доступ",lead:"Определяем, кто сможет пользоваться приложением и какие действия выполнять.",items:["Решите, кому будет доступно приложение.","Определите роли пользователей и права каждой роли.","Попросите ИИ настроить регистрацию, вход и разграничение прав доступа.","Проверьте приложение под разными учётными записями."],why:"Создать форму входа недостаточно: без правильной настройки защиты пользователи могут получить доступ к чужим данным. Не настраивайте безопасность наугад — попросите ИИ объяснить необходимые действия и проверить настройки.",hint:"Помоги настроить безопасный доступ к моему приложению. Объясняй каждый шаг простым языком и проверяй, что данные защищены."},
-5:{title:"Размещаем онлайн",lead:"Делаем приложение доступным через интернет.",items:["Выберите сервис для публикации приложения.","Попросите ИИ помочь разместить приложение в интернете.","Получите постоянную ссылку для доступа к приложению.","Проверьте, что приложение открывается на разных устройствах."],why:"Пока приложение находится только в рабочей среде конструктора, пользоваться им могут не все. Публикация делает его доступным по ссылке, но сама по себе не гарантирует защиту данных и безопасность приложения.",tools:[["GitHub Pages","Бесплатное размещение простых статических сайтов","https://pages.github.com/"],["Vercel","Размещение веб-приложений и автоматическое обновление проекта","https://vercel.com/"],["Netlify","Размещение сайтов и веб-приложений, подключение репозитория","https://www.netlify.com/"],["Cloudflare Pages","Размещение сайтов с автоматической публикацией обновлений","https://pages.cloudflare.com/"]],hint:"Помоги опубликовать моё приложение в интернете. Объясняй каждый шаг простым языком и помоги получить ссылку для доступа."},
-6:{title:"Проверяем и запускаем",lead:"Убеждаемся, что приложение работает так, как задумано.",items:["Проверьте все разделы и функции приложения.","Попробуйте выполнить действия от имени пользователей с разными ролями.","Проверьте сохранение, изменение и удаление данных.","Устраните обнаруженные ошибки с помощью ИИ.","Поделитесь ссылкой с пользователями, создайте QR-код."],why:"Даже если приложение выглядит готовым, отдельные функции могут работать неправильно. Ошибки, обнаруженные после запуска, могут привести к потере данных и затруднить работу пользователей. Сначала протестируйте приложение, затем внедряйте его в работу.",hint:"Проведи полное тестирование моего приложения. Проверь все функции, сохранение данных, права доступа и найди возможные ошибки."}
+const D={
+1:{t:"Определяем задачу",l:"Что хотим упростить или автоматизировать?",i:["Определите проблему, которую должно решить приложение.","Опишите, как процесс устроен сейчас.","Продумайте, кто и как будет пользоваться приложением.","Сформулируйте, какой результат хотите получить."],w:"Если заранее не продумать задачу и требования, при изменении цели или логики работы придётся переделывать уже созданное приложение. Чем точнее постановка задачи, тем меньше переделок в дальнейшем."},
+2:{t:"Создаём с помощью ИИ",l:"Превращаем задачу в веб-приложение.",i:["Выберите ИИ-сервис для создания приложения.","Опишите ему задачу и требования к будущему приложению.","Уточняйте запрос, пока не получите нужный результат.","Проверьте работу созданных функций."],w:"ИИ не всегда правильно понимает задачу с первого раза. Чем конкретнее ваши инструкции, тем ближе результат к ожидаемому. Не ограничивайтесь первым вариантом — проверяйте и уточняйте его.",tools:[["Lovable","Создание веб-приложений по запросу на естественном языке","https://lovable.dev/"],["Bolt.new","Генерация и редактирование веб-приложений с помощью ИИ","https://bolt.new/"],["Replit","Создание, тестирование и размещение приложений в одной среде","https://replit.com/"],["Другие ИИ-сети","Любая другая сеть ИИ, которой вы пользуетесь (например, DeepSeek, GPT и др.)",""]],p:"Создай веб-приложение по моему описанию. Продумай структуру, внешний вид и необходимые функции. Объясняй, что делаешь, и задавай вопросы, если информации недостаточно."},
+3:{t:"Храним данные",l:"Подключаем базу данных для хранения информации.",i:["Выберите сервис для хранения данных.","Создайте базу данных.","Подключите её к приложению.","Настройте сохранение, просмотр и изменение информации."],w:"Без подключённой базы данных приложение может выглядеть и работать как готовый инструмент, но введённые пользователями данные не будут надёжно сохраняться и оставаться доступными при повторном входе.",tools:[["Supabase","Облачная база PostgreSQL, авторизация пользователей и хранение файлов","https://supabase.com/"],["Firebase","Платформа Google для хранения данных, файлов и организации авторизации","https://firebase.google.com/"],["Appwrite","Платформа с базами данных, авторизацией и файловым хранилищем","https://appwrite.io/"]],p:"Помоги подключить базу данных к моему приложению. Подскажи, какой сервис выбрать, как создать базу и связать её с приложением. Объясняй каждый шаг простым языком и проверь, что данные сохраняются и доступны после повторного входа."},
+4:{t:"Настраиваем доступ",l:"Определяем, кто сможет пользоваться приложением и какие действия выполнять.",i:["Решите, кому будет доступно приложение.","Определите роли пользователей и права каждой роли.","Попросите ИИ настроить регистрацию, вход и разграничение прав доступа.","Проверьте приложение под разными учётными записями."],w:"Создать форму входа недостаточно: без правильной настройки защиты пользователи могут получить доступ к чужим данным. Не настраивайте безопасность наугад — попросите ИИ объяснить необходимые действия и проверить настройки.",p:"Помоги настроить безопасный доступ к моему приложению. Объясняй каждый шаг простым языком и проверяй, что данные защищены."},
+5:{t:"Размещаем онлайн",l:"Делаем приложение доступным через интернет.",i:["Выберите сервис для публикации приложения.","Попросите ИИ помочь разместить приложение в интернете.","Получите постоянную ссылку для доступа к приложению.","Проверьте, что приложение открывается на разных устройствах."],w:"Пока приложение находится только в рабочей среде конструктора, пользоваться им могут не все. Публикация делает его доступным по ссылке, но сама по себе не гарантирует защиту данных и безопасность приложения.",tools:[["GitHub Pages","Бесплатное размещение простых статических сайтов","https://pages.github.com/"],["Vercel","Размещение веб-приложений и автоматическое обновление проекта","https://vercel.com/"],["Netlify","Размещение сайтов и веб-приложений, подключение репозитория","https://www.netlify.com/"],["Cloudflare Pages","Размещение сайтов с автоматической публикацией обновлений","https://pages.cloudflare.com/"]],p:"Помоги опубликовать моё приложение в интернете. Объясняй каждый шаг простым языком и помоги получить ссылку для доступа."},
+6:{t:"Проверяем и запускаем",l:"Убеждаемся, что приложение работает так, как задумано.",i:["Проверьте все разделы и функции приложения.","Попробуйте выполнить действия от имени пользователей с разными ролями.","Проверьте сохранение, изменение и удаление данных.","Устраните обнаруженные ошибки с помощью ИИ.","Поделитесь ссылкой с пользователями, создайте QR-код."],w:"Даже если приложение выглядит готовым, отдельные функции могут работать неправильно. Ошибки, обнаруженные после запуска, могут привести к потере данных и затруднить работу пользователей. Сначала протестируйте приложение, затем внедряйте его в работу.",p:"Проведи полное тестирование моего приложения. Проверь все функции, сохранение данных, права доступа и найди возможные ошибки."}
 };
-const detail=document.getElementById('detail'), content=document.getElementById('detailContent'), grid=document.getElementById('stepGrid');
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showStep(n){
- const d=data[n]; let html=`<div class="detail-head"><span class="num">${n}</span><div><div class="eyebrow" style="color:#0a8c8d">ЭТАП ${n} ИЗ 6</div><h2>${d.title}</h2></div></div><p class="lead">${d.lead}</p><ol>${d.items.map(x=>`<li>${x}</li>`).join('')}</ol><div class="warning"><b>Зачем нужен этот этап?</b>${d.why}</div>`;
- if(d.tools){html+=`<h3>Инструменты</h3><div class="links">${d.tools.map(t=>`<div class="linkbox"><b>${t[0]}</b><p>${t[1]}</p><a href="${t[2]}" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div>`).join('')}</div>`;}
- if(d.hint){html+=`<div class="hint"><b>Подсказка: попросите ИИ</b><span class="prompt" id="promptText">«${d.hint}»</span><button class="copy" onclick="copyPrompt()">Скопировать запрос</button></div>`;}
- content.innerHTML=html; detail.classList.add('active');grid.style.display='none';document.querySelector('.tools-card').style.display='none';detail.scrollIntoView({behavior:'smooth',block:'start'});
-}
-window.copyPrompt=()=>{const t=document.getElementById('promptText').innerText.replace(/^«|»$/g,'');navigator.clipboard?.writeText(t).then(()=>{document.querySelector('.copy').textContent='Скопировано ✓'}).catch(()=>{document.querySelector('.copy').textContent='Выделите текст и скопируйте'});};
-document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>showStep(Number(b.dataset.step))));
-document.getElementById('backBtn').addEventListener('click',()=>{detail.classList.remove('active');grid.style.display='grid';document.querySelector('.tools-card').style.display='flex';grid.scrollIntoView({behavior:'smooth',block:'start'});});
-document.getElementById('storageBtn').addEventListener('click',()=>{
- content.innerHTML=`<div class="detail-head"><span class="num">?</span><div><div class="eyebrow" style="color:#0a8c8d">ПОЛЕЗНО ЗНАТЬ</div><h2>Где хранить код, файлы и данные?</h2></div></div>
- <p class="lead">Это разные виды информации — для них могут использоваться разные сервисы.</p>
- <div class="tablewrap"><table><thead><tr><th>Что храним</th><th>Для чего нужно</th><th>Инструменты</th></tr></thead><tbody>
- <tr><td><b>Код приложения</b></td><td>Файлы, из которых состоит приложение; история изменений и совместная работа над проектом.</td><td><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></td></tr>
- <tr><td><b>Данные пользователей</b></td><td>Записи, ответы форм, списки, статусы и другая структурированная информация.</td><td><a href="https://supabase.com/" target="_blank" rel="noopener">Supabase</a>, <a href="https://firebase.google.com/" target="_blank" rel="noopener">Firebase</a>, <a href="https://appwrite.io/" target="_blank" rel="noopener">Appwrite</a></td></tr>
- <tr><td><b>Файлы и документы</b></td><td>Загруженные документы, изображения и другие вложения. Их можно хранить в файловом хранилище платформы или отдельном облаке.</td><td><a href="https://supabase.com/docs/guides/storage" target="_blank" rel="noopener">Supabase Storage</a>, <a href="https://firebase.google.com/products/storage" target="_blank" rel="noopener">Firebase Storage</a>, <a href="https://appwrite.io/products/storage" target="_blank" rel="noopener">Appwrite Storage</a></td></tr>
- </tbody></table></div>
- <div class="callout"><b>Важно различать:</b> GitHub хранит код, но не заменяет базу данных. Vercel, Netlify и Cloudflare Pages публикуют приложение в интернете, но сами по себе не являются базой данных. Некоторые платформы объединяют несколько функций.</div>
- <p class="note">Для первого проекта удобно рассмотреть Supabase: в одной платформе есть база данных, файловое хранилище и инструменты авторизации. Выбор зависит от устройства приложения и требований к безопасности.</p>`;
- detail.classList.add('active');grid.style.display='none';document.querySelector('.tools-card').style.display='none';detail.scrollIntoView({behavior:'smooth',block:'start'});
- <!-- Запуск публикации GitHub Pages -->
-});
-</script>
-</body></html>
+const detail=document.querySelector("#detail"),content=document.querySelector("#content"),steps=document.querySelector("#steps"),tools=document.querySelector("#tools");
+function openPanel(html){content.innerHTML=html;detail.classList.add("show");steps.style.display="none";tools.style.display="none";detail.scrollIntoView({behavior:"smooth",block:"start"});}
+function show(n){let d=D[n],h=`<div class="head"><span class="num">${n}</span><div><div class="eyebrow" style="color:#0a8c8d">ЭТАП ${n} ИЗ 6</div><h2>${d.t}</h2></div></div><p class="lead">${d.l}</p><ol>${d.i.map(x=>`<li>${x}</li>`).join("")}</ol><div class="why"><b>Зачем нужен этот этап?</b>${d.w}</div>`;
+if(d.tools){let cls=n===2?"four":n===3?"three":"";h+=`<h3>Инструменты</h3><div class="links ${cls}">${d.tools.map(x=>`<div class="link"><b>${x[0]}</b><p>${x[1]}</p>${x[2]?`<a href="${x[2]}" target="_blank" rel="noopener">Открыть сайт ↗</a>`:""}</div>`).join("")}</div>`;}
+if(d.p)h+=`<div class="hint"><b>Подсказка: попросите ИИ</b><span class="prompt" id="prompt">«${d.p}»</span><button class="copy" id="copy">Скопировать запрос</button></div>`;
+openPanel(h);let b=document.querySelector("#copy");if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(d.p);b.textContent="Скопировано ✓"}catch(e){b.textContent="Выделите текст и скопируйте"}};}
+document.querySelectorAll(".step").forEach(b=>b.onclick=()=>show(+b.dataset.n));
+document.querySelector("#back").onclick=()=>{detail.classList.remove("show");steps.style.display="flex";tools.style.display="flex";steps.scrollIntoView({behavior:"smooth",block:"start"});};
+document.querySelector("#storage").onclick=()=>openPanel(`<div class="head"><span class="num">?</span><div><div class="eyebrow" style="color:#0a8c8d">ПОЛЕЗНО ЗНАТЬ</div><h2>Где хранить код, файлы и данные?</h2></div></div><p class="lead">Это разные виды информации — для них могут использоваться разные сервисы.</p><div class="tablewrap"><table><thead><tr><th>Что храним</th><th>Для чего нужно</th><th>Инструменты</th></tr></thead><tbody><tr><td><b>Код приложения</b></td><td>Файлы, из которых состоит приложение; история изменений и совместная работа над проектом.</td><td><a href="https://github.com/" target="_blank">GitHub</a></td></tr><tr><td><b>Данные пользователей</b></td><td>Записи, ответы форм, списки, статусы и другая структурированная информация.</td><td><a href="https://supabase.com/" target="_blank">Supabase</a>, <a href="https://firebase.google.com/" target="_blank">Firebase</a>, <a href="https://appwrite.io/" target="_blank">Appwrite</a></td></tr><tr><td><b>Файлы и документы</b></td><td>Загруженные документы, изображения и другие вложения. Их можно хранить в файловом хранилище платформы или отдельном облаке.</td><td><a href="https://supabase.com/docs/guides/storage" target="_blank">Supabase Storage</a>, <a href="https://firebase.google.com/products/storage" target="_blank">Firebase Storage</a>, <a href="https://appwrite.io/products/storage" target="_blank">Appwrite Storage</a></td></tr></tbody></table></div><div class="callout"><b>Важно различать:</b><p>GitHub хранит код, но не заменяет базу данных.</p><p>Vercel, Netlify и Cloudflare Pages публикуют приложение в интернете, но сами по себе не являются базой данных.</p><p>Некоторые платформы объединяют несколько функций.</p></div><p class="note"><b>Об этом вы тоже можете спросить ИИ, который подскажет, какую платформу лучше использовать для решения именно ваших задач.</b></p><p class="note">Для первого проекта удобно рассмотреть Supabase: в одной платформе есть база данных, файловое хранилище и инструменты авторизации. Выбор зависит от устройства приложения и требований к безопасности.</p>`);
+</script></body></html>
